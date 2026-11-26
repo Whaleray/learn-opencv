@@ -5,3 +5,6 @@ __pycache__/
 *.py[cod]
 .env
 /Day*/output/
+/armor-plate-vision/第一阶段_标注结果.png
+/armor-plate-vision/第二阶段_预测演示.mp4
+/armor-plate-vision/相机标定.json

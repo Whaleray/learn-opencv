@@ -10,6 +10,10 @@
 | `Day06` | 图像检测练习 | `detector.py` |
 | `Day07` | 针孔相机投影与反投影演示 | `camera_model.py` |
 
+## 项目
+
+- [装甲板视觉考核](armor-plate-vision/)包括单张图像的装甲板识别与位姿解算，以及视频中的匀速预测与误差对照。目录中有两阶段的讲解版脚本、演示素材和运行说明。
+
 ## 运行
 
 使用安装了 NumPy 和 OpenCV（`opencv-python`）的 Python 环境。先进入对应的 `DayXX/` 目录，再运行脚本，让 `images/` 等相对路径正确解析。
