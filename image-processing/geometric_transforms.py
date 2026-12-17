@@ -67,6 +67,7 @@
 # cv2.destroyAllWindows()
 
 
+import os
 import cv2
 import numpy as np
 
@@ -106,27 +107,31 @@ def crop_image(img,x1,y1,x2,y2):
 def save_image(path,img):
     success = cv2.imwrite(path,img)
     return success
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIR = os.path.join(BASE_DIR, "output")
+
 def main():
-    img = load_image("images/test.jpg")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    img = load_image(os.path.join(BASE_DIR, "images", "test.jpg"))
     if img is None:
         raise SystemExit
 
     # 1. 平移
     translated = translate_image(img,100,80)
-    success1 = save_image("output/translate.jpg",translated)
+    success1 = save_image(os.path.join(OUTPUT_DIR, "translate.jpg"),translated)
     print("平移图片保存成功:",success1)
     # 2. 旋转
     rotated = rotate_image(img,45,1.0)
-    success2 = save_image("output/rotate.jpg",rotated)
+    success2 = save_image(os.path.join(OUTPUT_DIR, "rotate.jpg"),rotated)
     print("旋转图片保存成功:",success2)
     # 3. 翻转
     flipped = flip_image(img,1)
-    success3 = save_image("output/flip.jpg",flipped)
+    success3 = save_image(os.path.join(OUTPUT_DIR, "flip.jpg"),flipped)
     print("翻转图片保存成功:",success3)
     # 4. 裁剪
     cropped = crop_image(img,100,100,400,300)
     if cropped is not None:
-        success4 = save_image("output/crop.jpg",cropped)
+        success4 = save_image(os.path.join(OUTPUT_DIR, "crop.jpg"),cropped)
         print("裁剪图片保存成功:", success4)
 
     print("所有变换执行完成！")

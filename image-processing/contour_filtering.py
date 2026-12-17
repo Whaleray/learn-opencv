@@ -81,11 +81,13 @@ def draw_boxes(img,contours):
     return result
 
 def main():
-    os.makedirs("output",exist_ok=True)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    output_dir = os.path.join(base_dir, "output")
+    os.makedirs(output_dir,exist_ok=True)
 
     # 1. 读取图片
-    mask = load_image("images/blue_mask.jpg",cv2.IMREAD_GRAYSCALE)
-    original = load_image("images/test.jpg")
+    mask = load_image(os.path.join(base_dir, "images", "blue_mask.jpg"),cv2.IMREAD_GRAYSCALE)
+    original = load_image(os.path.join(base_dir, "images", "test.jpg"))
 
     if mask is None or original is None:
         raise SystemExit
@@ -100,7 +102,7 @@ def main():
     print("白色像素数量:",white_pixels)
     print("白色像素占比:",white_pixels/total_pixels)
 
-    save_image("output/object_mask.jpg",object_mask)
+    save_image(os.path.join(output_dir, "object_mask.jpg"),object_mask)
 
     # 4. 查找轮廓
     contours,hierarchy = find_contours(object_mask)
@@ -138,7 +140,7 @@ def main():
         filtered_contours
     )
 
-    save_image("output/contours.jpg",contour_image)
+    save_image(os.path.join(output_dir, "contours.jpg"),contour_image)
 
     # 8. 绘制外接矩形
     box_image = draw_boxes(
@@ -146,7 +148,7 @@ def main():
         filtered_contours
     )
 
-    save_image("output/bounding_boxes.jpg",box_image)
+    save_image(os.path.join(output_dir, "bounding_boxes.jpg"),box_image)
 
     # 9. 显示结果
     cv2.imshow("Original",original)
@@ -157,7 +159,7 @@ def main():
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
-    print("Day 4 实验完成！")
+    print("轮廓提取与几何筛选完成！")
 
 if __name__ == "__main__":
     main()

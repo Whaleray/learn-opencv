@@ -1,0 +1,176 @@
+%YAML 1.2
+---
+data_source: synthetic
+usage: "Synthetic experiment only; not real camera parameters."
+opencv_version: "5.0.0"
+image_width: 1280
+image_height: 960
+inner_corners_cols: 9
+inner_corners_rows: 6
+square_size_mm: 25.
+view_count: 10
+rms_px: 0.070965961594709151
+K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1019.8365684741502, 0., 629.71348729018598, 0.,
+       1009.877627043582, 473.56768683058152, 0., 0., 1. ]
+dist: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -0.18860533217638026, 0.053395492330099457,
+       0.00091940603997593695, -0.00081756293994957898,
+       -0.010020970434081802 ]
+views:
+   -
+      image: "synthetic_01.png"
+      rmse_px: 0.034892305877209782
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -0.33714361969872558, -0.24032520143493191,
+             2.8902637000567792 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 85.50347330693161, -3.2711546547821744,
+             577.39770294915218 ]
+   -
+      image: "synthetic_02.png"
+      rmse_px: 0.048215212353785855
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -0.36627788943214423, -0.66239553744953128,
+             -2.8086519148676796 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 174.84071973300672, 19.252777165986565,
+             445.37312669289332 ]
+   -
+      image: "synthetic_03.png"
+      rmse_px: 0.087373565989312868
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 0.53225477419341338, -0.56723361775833991,
+             2.8118678450581038 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 3.7924381536718816, 100.09771168708996,
+             511.57386551804916 ]
+   -
+      image: "synthetic_04.png"
+      rmse_px: 0.063313631015558466
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 0.76144493690299297, -0.32217128892419056,
+             -2.7787372591717698 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 164.82462221318178, 140.09761084721691,
+             534.6787013830475 ]
+   -
+      image: "synthetic_05.png"
+      rmse_px: 0.03420277150611345
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 0.14443616327160655, 0.80645171466394239,
+             -2.8549964555754563 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 64.308504960054805, -35.60290356770161,
+             490.838271106467 ]
+   -
+      image: "synthetic_06.png"
+      rmse_px: 0.062989996224953826
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -0.1631171298879831, 0.74379386041246998,
+             2.7198933718977711 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 119.10988558382041, 112.07409577907569,
+             434.25104474441713 ]
+   -
+      image: "synthetic_07.png"
+      rmse_px: 0.074230616940243535
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -0.79415971777523853, -0.00049972483219054109,
+             -2.6574570320553956 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -62.984545259108252, 39.964285161325435,
+             418.41581696843576 ]
+   -
+      image: "synthetic_08.png"
+      rmse_px: 0.12554061872708508
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -0.88602551980155864, -0.18359221614271615,
+             2.6891968825133041 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 212.83197393387275, 19.005649477795359,
+             524.42415034838359 ]
+   -
+      image: "synthetic_09.png"
+      rmse_px: 0.069005387575812815
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -0.43278661248342504, -0.37301138748841045,
+             -2.4451410169595342 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ -11.272056734773651, 143.95563038538259,
+             350.91550216427885 ]
+   -
+      image: "synthetic_10.png"
+      rmse_px: 0.063301575600292925
+      rvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 0.38829609353823474, 0.69064837895582609,
+             2.5985444784058362 ]
+      tvec: !!opencv-matrix
+         rows: 3
+         cols: 1
+         dt: d
+         data: [ 139.63291854236419, -25.971511937949597,
+             381.64199084320239 ]

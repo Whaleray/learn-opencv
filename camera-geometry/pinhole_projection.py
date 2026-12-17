@@ -99,7 +99,8 @@ for i,point in enumerate(points_2d):
     )
 
 # 9. 保存图片
-output_dir = "output"
+base_dir = os.path.dirname(os.path.abspath(__file__))
+output_dir = os.path.join(base_dir, "output")
 os.makedirs(output_dir,exist_ok=True)
 
 cv2.imwrite(

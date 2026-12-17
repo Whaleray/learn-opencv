@@ -3,11 +3,14 @@ import cv2
 import numpy as np
 import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIR = os.path.join(BASE_DIR, "output")
+
 # 1. 创建输出文件夹
-os.makedirs("output", exist_ok=True)
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # 2. 读取图片
-img = cv2.imread("images/test.jpg")
+img = cv2.imread(os.path.join(BASE_DIR, "images", "test.jpg"))
 
 if img is None:
     print("图片读取失败，请检查路径！")
@@ -46,9 +49,9 @@ resized = cv2.resize(img, None, fx=0.5, fy=0.5)
 print("缩放图 shape:", resized.shape)
 
 # 8. 保存图片
-success1 = cv2.imwrite("output/original.jpg", img)
-success2 = cv2.imwrite("output/gray.jpg", gray)
-success3 = cv2.imwrite("output/resized.jpg", resized)
+success1 = cv2.imwrite(os.path.join(OUTPUT_DIR, "original.jpg"), img)
+success2 = cv2.imwrite(os.path.join(OUTPUT_DIR, "gray.jpg"), gray)
+success3 = cv2.imwrite(os.path.join(OUTPUT_DIR, "resized.jpg"), resized)
 
 if(success1):
     print("got original image!")
@@ -65,4 +68,4 @@ cv2.imshow("Resized", resized)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 
-print("Day 1 图像处理任务完成！")
+print("图像读取、灰度转换与缩放任务完成！")

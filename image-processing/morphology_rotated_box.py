@@ -100,15 +100,17 @@ def draw_rotated_boxes(img,contours):
     return result
 
 def main():
-    os.makedirs("output",exist_ok=True)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    output_dir = os.path.join(base_dir, "output")
+    os.makedirs(output_dir,exist_ok=True)
 
     # 1. 读取图片
     mask = load_image(
-        "images/blue_mask.jpg",
+        os.path.join(base_dir, "images", "blue_mask.jpg"),
         cv2.IMREAD_GRAYSCALE
     )
 
-    original = load_image("images/test.jpg")
+    original = load_image(os.path.join(base_dir, "images", "test.jpg"))
 
     if mask is None or original is None:
         raise SystemExit
@@ -153,12 +155,12 @@ def main():
 
     # 8. 保存结果
     save_image(
-        "output/contours.jpg",
+        os.path.join(output_dir, "contours.jpg"),
         contour_image
     )
 
     save_image(
-        "output/candidate_lights.jpg",
+        os.path.join(output_dir, "candidate_lights.jpg"),
         candidate_image
     )
 
@@ -172,7 +174,7 @@ def main():
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
-    print("\nDay 3 轮廓与几何筛选完成！")
+    print("\n形态学滤波与旋转矩形筛选完成！")
 
 if __name__ == "__main__":
     main()

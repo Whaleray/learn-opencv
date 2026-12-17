@@ -311,7 +311,7 @@ def main():
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
-    print("\nDay 06 实验完成！")
+    print("\n灯条检测与装甲板配对原型运行完成！")
 
 if __name__ == "__main__":
     main()

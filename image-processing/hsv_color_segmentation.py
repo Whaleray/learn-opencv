@@ -3,11 +3,14 @@ import cv2
 import numpy as np
 import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIR = os.path.join(BASE_DIR, "output")
+
 # 1. 创建输出目录
-os.makedirs("output",exist_ok=True)
+os.makedirs(OUTPUT_DIR,exist_ok=True)
 
 # 2. 读取图片
-img = cv2.imread("images/test.jpg")
+img = cv2.imread(os.path.join(BASE_DIR, "images", "test.jpg"))
 
 if img is None:
     print("图片读取失败！")
@@ -111,7 +114,7 @@ results = {
 }
 
 for name,result in results.items():
-    success = cv2.imwrite("output/" + name,result)
+    success = cv2.imwrite(os.path.join(OUTPUT_DIR, name),result)
     print(name,"保存成功:",success)
 
 # ==============================
@@ -147,4 +150,4 @@ cv2.imshow("Blue High V",blue_mask_v)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 
-print("Day 3 HSV 颜色分割实验完成！")
+print("HSV 颜色分割实验完成！")
