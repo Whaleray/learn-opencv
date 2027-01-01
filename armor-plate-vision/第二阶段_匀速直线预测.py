@@ -4,6 +4,7 @@
 
 
 
+import argparse
 from importlib import import_module
 from pathlib import Path
 
@@ -17,6 +18,7 @@ BOARD_MM = (214, 72)
 TARGET_COLOR, TARGET_NUMBER = "BLUE", "3"
 WINDOW = 10
 AHEAD_SECONDS = 0.2
+MAX_MISSING_FRAMES = 3
 
 GREEN = (90, 230, 100)
 CYAN = (255, 245, 0)
@@ -63,16 +65,23 @@ def run_video(stage1, frames, fps, camera, distortion, points, writer, demo):
     positions = []
     forecasts = {}
     errors, baseline_errors = [], []
+    missing_streak = 0
 
     for index, image in enumerate(frames):
         observed = measure(stage1, image, camera, distortion, points)
         draw_header(image, index, horizon, demo)
         if observed is None:
-            positions.clear()
-            forecasts.clear()
-            write_text(image, "Target missing or ambiguous", 94, ORANGE)
+            missing_streak += 1
+            if missing_streak > MAX_MISSING_FRAMES:
+                positions.clear()
+                forecasts.clear()
+                status = f"Target lost ({missing_streak} frames), track reset"
+            else:
+                status = f"Target missing ({missing_streak}/{MAX_MISSING_FRAMES}), keeping track"
+            write_text(image, status, 94, ORANGE)
             writer.write(image)
             continue
+        missing_streak = 0
 
         corners, position = observed
         actual = project_center(position, camera, distortion)
@@ -148,10 +157,17 @@ def write_text(image, text, y, color):
 
 # ---------- 程序入口 ----------
 def main():
+    parser = argparse.ArgumentParser(description="Armor plate constant-velocity prediction")
+    parser.add_argument("--video", type=Path, default=None, help="Input video path (defaults to synthetic demo)")
+    parser.add_argument("--camera-json", type=Path, default=None, help="Calibration JSON path for recorded video")
+    args = parser.parse_args()
+
     stage1 = import_module("第一阶段_装甲板识别与解算")
     folder = Path(__file__).resolve().parent
-    demo = VIDEO is None
-    source = folder / "第二阶段_原视频.mp4" if demo else Path(VIDEO)
+    video_path = args.video if args.video is not None else (Path(VIDEO) if VIDEO is not None else None)
+    calib_path = args.camera_json if args.camera_json is not None else (Path(CAMERA_JSON) if CAMERA_JSON is not None else None)
+    demo = video_path is None
+    source = folder / "第二阶段_原视频.mp4" if demo else video_path
     output = folder / "第二阶段_预测演示.mp4"
     if source.resolve() == output.resolve():
         raise ValueError("请为输入视频使用另一个文件名。")
@@ -165,9 +181,9 @@ def main():
         if demo:
             camera, distortion, points = stage1.demo_parameters()
         else:
-            if CAMERA_JSON is None:
-                raise ValueError("请在文件顶部填写 CAMERA_JSON 和 BOARD_MM。")
-            camera, distortion, points = stage1.load_calibration(Path(CAMERA_JSON), BOARD_MM, first)
+            if calib_path is None:
+                raise ValueError("请通过 --camera-json 或文件顶部 CAMERA_JSON 指定标定文件。")
+            camera, distortion, points = stage1.load_calibration(calib_path, BOARD_MM, first)
         height, width = first.shape[:2]
         codec = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(str(output), codec, fps, (width, height))
